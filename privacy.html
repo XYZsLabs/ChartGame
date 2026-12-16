@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="dark">
-    <meta name="description" content="Read the ChartGame Privacy Policy, last updated October 7, 2026.">
+    <meta name="description" content="Learn what ChartGame saves on your device, what other players can see, how Coach uses your notes and how to delete your data.">
     <title>Privacy Policy — ChartGame</title>
     <style>
         .chartgame-page {
@@ -135,7 +135,13 @@
         .privacy-page .policy-section li + li { margin-top: 10px; }
         .privacy-page .policy-section li::marker { color: var(--accent); }
         .privacy-page .policy-section strong { color: var(--text); font-weight: 650; }
-        .privacy-page .policy-section a { display: inline-flex; align-items: center; min-height: 44px; }
+        .privacy-page .policy-section a { text-decoration-thickness: 1px; }
+        .privacy-page .policy-hero p { max-width: 62ch; }
+        .privacy-page .policy-hero .summary { margin: 20px 0 0; color: var(--muted); font-size: 1.125rem; }
+        .privacy-page .policy-hero .last-updated { margin-top: 14px; color: var(--soft); font-size: .9375rem; }
+        .privacy-page .policy-section:target h2 { color: var(--accent); }
+        @media (max-height: 630px) { .privacy-page aside.contents { position: static; } }
+        @media (max-width: 379px) { .privacy-page .contents-links { grid-template-columns: 1fr; } }
         @media (min-width: 900px) {
             .privacy-page .policy-hero { padding-block: 80px 56px; }
             .privacy-page .policy-layout { grid-template-columns: 200px minmax(0, 1fr); gap: 64px; padding-top: 56px; }
@@ -170,105 +176,89 @@
         <div class="policy-hero">
             <span class="eyebrow">ChartGame</span>
             <h1>Privacy Policy</h1>
-            <p class="last-updated">Last updated: October 7, 2026 · Applies to version 1.8</p>
+            <p class="summary">Your journal and personal notes stay on your device. Online play shares some game results. You can manage your data in Profile.</p>
+            <p class="last-updated">Updated <time datetime="2026-12-15">December 15, 2026</time> · Includes features introduced in version 2.3</p>
         </div>
         <div class="policy-layout">
             <aside class="contents" aria-label="Policy contents">
                 <span class="contents-label">On this page</span>
                 <nav class="contents-links" aria-label="Privacy Policy sections">
-                        <a href="#overview">Overview</a>
-                        <a href="#data-collected">Data we collect</a>
-                        <a href="#services">Third-party services</a>
-                        <a href="#not-collected">Not requested</a>
-                        <a href="#retention-deletion">Retention &amp; deletion</a>
-                        <a href="#children">Children's privacy</a>
-                        <a href="#policy-changes">Policy changes</a>
-                        <a href="#contact">Contact</a>
+                    <a href="#overview">Your profile</a>
+                    <a href="#data-collected">Online play</a>
+                    <a href="#device">On your device</a>
+                    <a href="#journal">Coach &amp; Journal</a>
+                    <a href="#services">Service providers</a>
+                    <a href="#retention-deletion">Delete your data</a>
+                    <a href="#retention">Retention</a>
+                    <a href="#children">Children’s privacy</a>
+                    <a href="#contact">Contact</a>
                 </nav>
             </aside>
             <article class="policy-content" aria-label="Privacy Policy">
                 <section class="policy-section" id="overview">
-                    <h2>Overview</h2>
-            <p>ChartGame ("the App") is developed by XYZsLabs. We are committed to protecting your privacy. This policy explains what data the App collects, how it is used, and your rights.</p>
-
-                            </section>
+                    <h2>Your guest account and public profile</h2>
+                    <p>XYZsLabs makes ChartGame, a trading simulator for iPhone and iPad. All trades and balances are virtual. We use Google Firebase to create a guest account with a unique ID. You can play without giving us your real name, email address, phone number or brokerage details.</p>
+                    <p>Choose a nickname you are comfortable sharing. Leaderboards and daily results are publicly readable and associated with a player ID. They can show your nickname, built-in avatar, rank, tier and game performance. A photo you choose stays on your device. Choosing a photo leaves any previously shared built-in avatar in place.</p>
+                </section>
                 <section class="policy-section" id="data-collected">
-                    <h2>Data We Collect</h2>
-
-            <h3>Anonymous Account</h3>
-            <p>When you first use the App, an anonymous account is created automatically using Firebase Authentication. No email, phone number, or real name is required. You may choose a display name (pseudonym) to appear on leaderboards; otherwise, a random name is assigned.</p>
-
-            <h3>Data Stored Remotely</h3>
-            <p>The following data is stored on our servers (hosted on Google Firebase Firestore):</p>
-            <ul>
-                <li>Anonymous user ID (generated by Firebase Authentication)</li>
-                <li>Display name (pseudonym)</li>
-                <li>Aggregate career statistics: cumulative net worth, best ROI, worst ROI, average return, total return, win rate, and number of games played</li>
-                <li>Net worth history and individual game return values</li>
-                <li>Daily challenge results (player ROI, benchmark ROI, final portfolio value, completion timestamp)</li>
-                <li>Follow relationships (which players you follow)</li>
-                <li>Live paper-trading performance, including cumulative profit or loss, net worth history, total trade count, active market count and market symbols; selected avatar and trader tier</li>
-                <li>Last updated timestamp</li>
-            </ul>
-
-            <h3>Data Stored on Your Device Only</h3>
-            <p>The following data is stored locally on your device and is never transmitted to our servers:</p>
-            <ul>
-                <li>Profile photo (stored in app Documents folder, not uploaded)</li>
-                <li>Full game history (ticker, dates, individual trade details)</li>
-                <li>Achievements and unlock dates</li>
-                <li>Play streaks and win streaks</li>
-                <li>App preferences (selected indicators, UI settings)</li>
-            </ul>
-
-                            </section>
+                    <h2>What online play shares</h2>
+                    <p>ChartGame uses account-linked records to run the game, show rankings, compare results and handle reports. Some updates wait on your device until you reconnect.</p>
+                    <ul>
+                        <li><strong>Scores and challenges.</strong> Published records can include virtual account values, returns and their history, games played, win rates, trade counts, active markets and symbols, challenge IDs, benchmark results and timestamps.</li>
+                        <li><strong>Replay comparisons.</strong> Your first eligible completed career result per chart version syncs automatically, even if you turn journal saving off. The private contribution includes game and chart IDs, starting and final values, your return, the benchmark, fill count and times. Players who finish that chart can see combined statistics. The comparison does not include a list of contributors.</li>
+                        <li><strong>Favorites.</strong> We save the assets you star and the time of the change. Your list is private. Other players can see how many accounts starred each asset. Removing a star updates that count.</li>
+                        <li><strong>Following.</strong> We store the IDs of players you follow and when you followed them. This private list of in-game connections falls under Contacts in the App Store. ChartGame does not read your phone’s address book.</li>
+                        <li><strong>Profile reports.</strong> When you report a player, we send your ID, their ID, the reason you select and the submission time to a private moderation queue to investigate abuse.</li>
+                    </ul>
+                </section>
+                <section class="policy-section" id="device">
+                    <h2>What stays on your device</h2>
+                    <p>ChartGame keeps your photo, detailed trade history, saved practice orders, office choices, achievements, streaks, blocked profiles, preferences and Pattern Quest progress in local app storage. Your device backup settings may include local files. Online results are handled separately as described above.</p>
+                    <p id="not-collected">You can turn off optional local reminders in your device’s notification settings. ChartGame does not request your precise location, calendar or health records. We do not sell player data, serve targeted ads or track you across other companies’ apps and websites.</p>
+                </section>
+                <section class="policy-section" id="journal">
+                    <h2>Coach &amp; Journal</h2>
+                    <p>Starting in version 2.3, you can save replay prices, simulated trades, exit reasons, notes, comparisons, assessments and practice plans on your device. Anyone who can open the unlocked app can read them. ChartGame does not send your journal or private notes to its servers, leaderboards or a cloud AI service.</p>
+                    <h3>Optional Apple Intelligence</h3>
+                    <p>Coach calculates results on your device. When you request an explanation or a plan on a supported device, Apple’s on-device model can use a summary of your practice decisions. This summary excludes notes, tickers, account IDs and prices. For <strong>Find themes</strong>, you review and choose the note excerpts the model may read. The reflection is temporary. A plan you pin and its check-ins stay on your device.</p>
+                    <h3>Saving, exporting and removing entries</h3>
+                    <p>You can pause saving, delete individual entries or erase your journal in the app. Deleting a replay removes assessments that depend on it. Your separate online game results remain. If you export a CSV, you choose whether to include notes and where to send it. Delete exported copies separately.</p>
+                    <h3>Purchases</h3>
+                    <p>Apple handles payments and purchase records. ChartGame checks signed App Store transactions on your device to unlock the one-time upgrade. We do not receive your card details. <a href="support.html#purchases">Restoring a purchase</a> restores access. It cannot transfer or recover journal entries.</p>
+                </section>
                 <section class="policy-section" id="services">
-                    <h2>Third-Party Services</h2>
-            <ul>
-                <li><strong>Firebase (Google)</strong> — Used for anonymous authentication, remote data storage (Firestore), and app configuration (Remote Config). These services can process operational information such as installation identifiers, IP addresses, and SDK or device metadata to operate and secure the services. See <a href="https://firebase.google.com/support/privacy">Firebase privacy information</a>.</li>
-                <li><strong>Coinbase</strong> — Used to retrieve cryptocurrency market prices and historical candles for simulated trading. Requests identify the selected market and interval, and Coinbase receives ordinary connection information such as your IP address. These services do not send your ChartGame profile or simulated orders to Coinbase. See <a href="https://www.coinbase.com/legal/privacy">Coinbase’s privacy policy</a>.</li>
-                <li><strong>Finnhub</strong> — Used to fetch market news articles. Requests include a news category and the App’s API token; the App does not include your profile name, anonymous user ID, or trading history in these requests. Finnhub receives ordinary connection information. See <a href="https://finnhub.io/terms-of-service">Finnhub’s terms and privacy information</a>.</li>
-            </ul>
-
-                            </section>
-                <section class="policy-section" id="not-collected">
-                    <h2>Data the App Does Not Request or Record</h2>
-            <ul>
-                <li>Email address, phone number, or real name</li>
-                <li>Precise GPS location</li>
-                <li>Advertising identifiers (IDFA) or the device’s UDID; Firebase installation identifiers are described above</li>
-                <li>Contacts, calendar, or health data</li>
-                <li>Browsing or search history</li>
-                <li>Advertising profiles or cross-app tracking data</li>
-            </ul>
-
-                            </section>
+                    <h2>Service providers</h2>
+                    <p>These services receive information needed to handle requests, including network details such as your IP address. They may process data outside your country. We require providers handling player data on our behalf to protect it to the same standard described in this policy.</p>
+                    <ul>
+                        <li><strong>Google Firebase</strong> handles guest sign-in, online storage, server functions, configuration and deletion. It processes account and installation identifiers, security logs, device and app versions, language, region and time zone. Firebase also collects technical diagnostics about software and platform use without linking those diagnostics to your identity. See <a href="https://firebase.google.com/support/privacy">Firebase privacy information</a>.</li>
+                        <li><strong>Coinbase and its image hosts</strong> provide prices, charts and asset icons. Requests may include market symbols and intervals. Simulated orders stay in ChartGame. See <a href="https://www.coinbase.com/legal/privacy">Coinbase’s privacy policy</a>.</li>
+                        <li><strong>Finnhub and publishers</strong> provide news and thumbnails. Requests can include a news category or an image address. Opening an article takes you to the publisher’s site, where its own policy applies. See <a href="https://finnhub.io/terms-of-service">Finnhub’s terms and privacy information</a>.</li>
+                        <li><strong>Apple</strong> processes App Store purchases, refunds and restoration under <a href="https://www.apple.com/legal/privacy/">Apple’s privacy policy</a>.</li>
+                    </ul>
+                </section>
                 <section class="policy-section" id="retention-deletion">
-                    <h2>Data Retention and Deletion</h2>
-            <p>Version 1.8 offers separate Reset Replay Progress and Reset Live Paper Account controls in Profile:</p>
-            <ul>
-                <li>Reset Replay Progress clears local replay progress and attempts to remove your replay leaderboard entry.</li>
-                <li>Reset Live Paper Account clears the local live paper account and its trading history and attempts to reset your live leaderboard score.</li>
-            </ul>
-            <p>These controls do not delete your anonymous Firebase account, follow relationships, or profile photo, and they do not provide complete server-data deletion. Server updates require a connection and can fail. For other data-deletion requests, use the Contact section below.</p>
-            <p>To remove locally stored app data, delete the App from your device. Deleting the App does not delete cloud records. Service providers may retain operational logs or backup copies under their own retention policies.</p>
-
-                            </section>
+                    <h2>How to delete your data</h2>
+                    <p>For permanent removal, open <strong>Profile → Settings → Reset or delete data → Delete Account and Data</strong>. Older versions may show Delete Account directly in Profile. Confirm only if you want to erase your account, progress and journal. Stay online until you see confirmation.</p>
+                    <p>Deletion removes your sign-in account, leaderboard profiles, daily results, follows in both directions, associated reports, favorites and private replay contributions. It removes your contributions from shared statistics. After the server confirms completion, the app clears the account’s local data on that device and requests removal of its Firebase installation ID.</p>
+                    <p>If interrupted, reconnect and follow the <a href="support.html#account">deletion recovery steps</a>. A new account is created only when you choose to start again. Resetting a practice balance or uninstalling ChartGame leaves the server account in place. Resetting replay progress also erases the local journal.</p>
+                </section>
+                <section class="policy-section" id="retention">
+                    <h2>How long records stay</h2>
+                    <ul>
+                        <li>We keep account and game records while your account is active, unless you remove them sooner with the available controls. We aim to remove profile reports after 90 days or sooner on account deletion. A daily cleanup job can be delayed by service interruptions or processing limits.</li>
+                        <li>To resume interrupted deletions and stop old sessions from recreating deleted data, we keep a limited private deletion record without a fixed expiry. It contains the account ID, hashed recovery receipts, processing status, timestamps and retry information. It excludes your public profile, journal and game results.</li>
+                        <li>Security logs, audit records and backups can persist after deletion under provider retention schedules. Your device backups, exported files, public support posts and Apple’s purchase records are managed separately.</li>
+                    </ul>
+                </section>
                 <section class="policy-section" id="children">
-                    <h2>Children's Privacy</h2>
-            <p>The App does not knowingly collect data from children under 13. Since no personal information is required to use the App, we have no way to identify the age of our users.</p>
-
-                            </section>
-                <section class="policy-section" id="policy-changes">
-                    <h2>Changes to This Policy</h2>
-            <p>We may update this policy from time to time. Changes will be posted on this page with an updated date.</p>
-
-                            </section>
+                    <h2>Children’s privacy</h2>
+                    <p>ChartGame does not ask for a birth date. Guest accounts still have identifiers. If you believe a child has shared personal information, use the deletion controls or contact us for help without posting the child’s details publicly.</p>
+                </section>
                 <section class="policy-section" id="contact">
-                    <h2>Contact</h2>
-            <p>For privacy-related inquiries, data deletion requests, or questions about this policy, please open an issue on our <a href="https://github.com/XYZsLabs/ChartGame/issues">GitHub Issues</a> page. We will respond within a reasonable timeframe.</p>
-            <p>GitHub issues are public. Do not include account identifiers, profile photos, or other sensitive information in an issue; ask us to arrange a private follow-up.</p>
-                        </section>
+                    <h2>Contact XYZsLabs</h2>
+                    <p>For general questions, visit <a href="support.html#get-help">ChartGame support</a>. GitHub issues are public. Leave out account IDs, recovery receipts, names, contact details, journal content and payment information. Use the in-app controls for account deletion and profile reports.</p>
+                    <p id="policy-changes">We post changes to this policy here and update the date at the top of the page.</p>
+                </section>
             </article>
         </div>
     </main>

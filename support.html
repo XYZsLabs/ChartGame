@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="dark">
-    <meta name="description" content="Get help with ChartGame, find answers about replay trading and your account, and learn where the market data comes from.">
+    <meta name="description" content="Reset a practice balance, delete a guest account, restore Coach &amp; Journal, or get help with chart replays and live prices in ChartGame.">
     <title>Support — ChartGame</title>
     <style>
         .support-page {
@@ -120,7 +120,7 @@
             font-size: 1.125rem;
             line-height: 1.65;
         }
-        .support-page .help-intro { align-self: end; max-width: 40ch; }
+        .support-page .help-intro { width: 100%; align-self: center; max-width: 44ch; }
         .support-page .help-intro h2 { margin: 0 0 12px; font-size: 1.375rem; letter-spacing: -0.025em; }
         .support-page .help-intro p { margin: 0 0 20px; color: var(--muted); }
         .support-page .button {
@@ -209,7 +209,15 @@
         .support-page .faq-item[open] .toggle::after { display: none; }
         .support-page .faq-answer { max-width: 66ch; padding: 0 36px 24px 0; }
         .support-page .faq-answer p { margin: 0; color: var(--muted); }
-        .support-page .faq-answer a { display: inline-flex; align-items: center; min-height: 44px; }
+        .support-page .faq-answer p + p { margin-top: 12px; }
+        .support-page .faq-answer strong { color: var(--text); font-weight: 600; }
+        .support-page .faq-answer a { text-decoration-thickness: 1px; }
+        .support-page .content-section:target h2 { color: var(--accent); }
+        .support-page .help-intro .quick { display: grid; gap: 4px; }
+        .support-page .quick a { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px; border-bottom: 1px solid var(--line); font-weight: 600; text-decoration: none; }
+        .support-page .quick a span { flex: 0 0 auto; }
+        @media (max-height: 520px) { .support-page aside.topic-rail { position: static; } }
+        @media (max-width: 379px) { .support-page nav.topic-links { grid-template-columns: 1fr; } }
         .support-page .source-list { border-top: 1px solid var(--line); }
         .support-page .source { padding-block: 26px; border-bottom: 1px solid var(--line); }
         .support-page .source-label { margin: 0 0 8px; color: var(--accent); font-size: 0.875rem; font-weight: 600; }
@@ -276,71 +284,177 @@
         <section class="hero" aria-labelledby="support-title">
             <div>
                 <p class="eyebrow">Player support</p>
-                <h1 id="support-title">Get back to<br>the game.</h1>
-                <p class="hero-intro">A quick answer, a bug report, or an idea for your next replay. Start here.</p>
+                <h1 id="support-title">How can we help?</h1>
+                <p class="hero-intro">Start a new practice run, find your saved trades or get back into Coach &amp; Journal.</p>
             </div>
             <div class="help-intro">
-                <h2>Need a hand?</h2>
-                <p>Ask a question, report a bug, or suggest a feature on GitHub.</p>
-                <a class="button" href="https://github.com/XYZsLabs/ChartGame/issues" target="_blank" rel="noopener noreferrer" aria-describedby="hero-public-note">
-                    <span>Open a GitHub issue</span>
-                    <span class="external-arrow" aria-hidden="true">↗</span>
-                    <span class="visually-hidden">(opens in a new tab)</span>
-                </a>
-                <p id="hero-public-note" class="public-note">Issues are public. Keep personal information out of your report.</p>
+                <h2>Quick answers</h2>
+                <nav class="quick" aria-label="Quick answers">
+                    <a href="#account">Reset progress or delete an account <span aria-hidden="true">↓</span></a>
+                    <a href="#purchases">Restore a purchase <span aria-hidden="true">↓</span></a>
+                    <a href="#coach">Get your first assessment <span aria-hidden="true">↓</span></a>
+                    <a href="#get-help">Contact support <span aria-hidden="true">↓</span></a>
+                </nav>
             </div>
         </section>
-
         <div class="page-layout">
             <aside class="topic-rail" aria-label="Support topics">
                 <p class="topic-title">Jump to a topic</p>
                 <nav class="topic-links" aria-label="On this page">
-                    <a href="#playing">Playing</a>
                     <a href="#account">Account &amp; privacy</a>
+                    <a href="#purchases">Purchases</a>
+                    <a href="#coach">Coach &amp; Journal</a>
+                    <a href="#playing">Playing</a>
                     <a href="#market-data">Market data</a>
                     <a href="#get-help">Get help</a>
                 </nav>
             </aside>
-
             <div class="support-content">
-                <section class="content-section" id="playing" aria-labelledby="playing-title">
+                <section class="content-section" id="account" aria-labelledby="account-title">
                     <div class="section-heading">
-                        <h2 id="playing-title">Playing ChartGame</h2>
-                        <p>The basics, before your next move.</p>
+                        <h2 id="account-title">Account &amp; privacy</h2>
+                        <p>To start over with a fresh balance, reset just the mode you play. You can keep your guest account.</p>
                     </div>
                     <div class="faq-list">
                         <details class="faq-item" open>
-                            <summary><span>How does ChartGame work?</span><span class="toggle" aria-hidden="true"></span></summary>
-                            <div class="faq-answer"><p>You're shown a real historical stock or crypto chart. Make buy and sell decisions as the chart reveals bar by bar. At the end, your return is compared with a simple buy-and-hold strategy.</p></div>
+                            <summary><span>How do I reset my practice balance?</span><span class="toggle" aria-hidden="true"></span></summary>
+                            <div class="faq-answer">
+                                <p>Open <strong>Profile → Settings → Reset or delete data</strong>. On older versions, look for the reset buttons directly in Profile.</p>
+                                <p><strong>Reset Replay Progress</strong> restarts your career at $10,000. It erases replay history, journal entries and notes, office progress, local challenges, achievements, streaks and duels. Export anything you want to keep first. Your Live balance and submitted daily results remain.</p>
+                                <p><strong>Reset Live Paper Account</strong> clears live practice balances, positions, pending orders, trades and the performance chart. Your replay career stays intact.</p>
+                            </div>
                         </details>
                         <details class="faq-item">
-                            <summary><span>Is real money involved?</span><span class="toggle" aria-hidden="true"></span></summary>
-                            <div class="faq-answer"><p>No. ChartGame is a simulation for practice and education. All trading uses virtual currency, so no real money is at risk.</p></div>
+                            <summary><span>How do I permanently delete my account?</span><span class="toggle" aria-hidden="true"></span></summary>
+                            <div class="faq-answer">
+                                <p>Connect to the internet. Open <strong>Profile → Settings → Reset or delete data → Delete Account and Data</strong>. Earlier versions may show Delete Account on the Profile screen. Read the warning and confirm only if you want to erase the account, progress and local journal.</p>
+                                <p>Keep the app open until deletion finishes. Choose <strong>Create a New Account</strong> to play again. Uninstalling alone leaves the server account in place. See <a href="privacy.html#retention-deletion">what deletion removes</a>.</p>
+                            </div>
                         </details>
                         <details class="faq-item">
-                            <summary><span>What is the Daily Challenge?</span><span class="toggle" aria-hidden="true"></span></summary>
-                            <div class="faq-answer"><p>Every day, all players get the same chart to trade. Results are ranked on a daily leaderboard so you can see how your skills compare.</p></div>
+                            <summary><span>Deletion stopped. How can I finish it?</span><span class="toggle" aria-hidden="true"></span></summary>
+                            <div class="faq-answer">
+                                <p>Reconnect, unlock the device and reopen ChartGame. Tap <strong>Check now</strong> or <strong>Retry Deletion</strong> if shown. The app waits for server confirmation before clearing local data. Keep the app installed while it retries.</p>
+                                <p>If you still see an error, <a href="#get-help">ask for help</a> with the wording of the error. Keep your recovery receipt and account ID private.</p>
+                            </div>
+                        </details>
+                        <details class="faq-item">
+                            <summary><span>Do I need to register?</span><span class="toggle" aria-hidden="true"></span></summary>
+                            <div class="faq-answer">
+                                <p>ChartGame creates a guest account for online play. No email or phone number is required. Use a nickname you are comfortable sharing. Your chosen photo stays on this device. Your built-in avatar, rankings and results can be public.</p>
+                            </div>
+                        </details>
+                        <details class="faq-item">
+                            <summary><span>How do I report or block someone?</span><span class="toggle" aria-hidden="true"></span></summary>
+                            <div class="faq-answer">
+                                <p>Open the player’s profile. Report sends the reason you select and the two player IDs to a private moderation queue. Block hides the profile on this device. Manage your list in <strong>Profile → Settings → Blocked profiles</strong>. For more information, see the <a href="privacy.html">Privacy Policy</a>.</p>
+                            </div>
                         </details>
                     </div>
                 </section>
 
-                <section class="content-section" id="account" aria-labelledby="account-title">
+                <section class="content-section" id="purchases" aria-labelledby="purchases-title">
                     <div class="section-heading">
-                        <h2 id="account-title">Account &amp; privacy</h2>
-                        <p>Getting started, starting over, and your data.</p>
+                        <h2 id="purchases-title">Purchases &amp; restoration</h2>
+                        <p>Coach &amp; Journal is an optional one-time purchase in version 2.3 and later. There is no subscription.</p>
                     </div>
                     <div class="faq-list">
-                        <details class="faq-item">
-                            <summary><span>Do I need to create an account?</span><span class="toggle" aria-hidden="true"></span></summary>
-                            <div class="faq-answer"><p>No. The app automatically creates an anonymous account using Firebase Authentication. No email or phone number is required. Choose a display name, or use the random one assigned to you.</p></div>
+                        <details class="faq-item" open>
+                            <summary><span>How do I restore my purchase?</span><span class="toggle" aria-hidden="true"></span></summary>
+                            <div class="faq-answer">
+                                <p>Use the Apple Account that bought the upgrade. Connect to the internet and open <strong>Profile → Overview → Replay Journal → Journal settings → Restore Purchases</strong>. You can also tap <strong>Restore Purchases</strong> on the upgrade screen.</p>
+                                <p>Apple may ask you to sign in. Wait for <strong>Purchase restored</strong>. Restoring is free. You get access to the tools on this device. Your journal stays on the device where you saved it.</p>
+                            </div>
                         </details>
                         <details class="faq-item">
-                            <summary><span>How do I reset my progress?</span><span class="toggle" aria-hidden="true"></span></summary>
-                            <div class="faq-answer"><p>In version 1.8, Profile offers Reset Replay Progress and Reset Live Paper Account. These reset the selected local progress and attempt to remove or reset its leaderboard score. They do not delete your anonymous account, follows, or profile photo. Server updates need a connection and can fail. See our <a href="privacy.html#retention-deletion">Privacy Policy</a> for details and deletion requests.</p></div>
+                            <summary><span>Why does the upgrade still look locked?</span><span class="toggle" aria-hidden="true"></span></summary>
+                            <div class="faq-answer">
+                                <p>Check the Apple Account used for App Store purchases and your connection. Try Restore Purchases again. If approval is pending, wait for Apple to complete it. Avoid another purchase while you check.</p>
+                                <p>If Apple shows a completed purchase and access is still locked, use <a href="https://support.apple.com/billing">Apple’s billing support</a> or <a href="#get-help">contact us</a> without sharing a receipt publicly.</p>
+                            </div>
                         </details>
                         <details class="faq-item">
-                            <summary><span>What data does ChartGame collect?</span><span class="toggle" aria-hidden="true"></span></summary>
-                            <div class="faq-answer"><p>Your anonymous account ID, display name, game performance stats, daily challenge results, follows, selected avatar identity, and trader tier are stored on our servers. See our <a href="privacy.html">Privacy Policy</a> for full details.</p></div>
+                            <summary><span>What is free, and what does the purchase add?</span><span class="toggle" aria-hidden="true"></span></summary>
+                            <div class="faq-answer">
+                                <p>Your first three eligible replay saves, first assessment and unlimited basic simulations are free. The one-time upgrade adds more saves, updated assessments, your trading fingerprint, advanced simulations, weekly reports and guided practice. Apple displays the price in your region before you confirm.</p>
+                                <p>Explore the features without buying. Open <strong>Profile → Overview → Upgrade Coach &amp; Journal → Try all four tools with sample data</strong>.</p>
+                            </div>
+                        </details>
+                        <details class="faq-item">
+                            <summary><span>How do I request a refund?</span><span class="toggle" aria-hidden="true"></span></summary>
+                            <div class="faq-answer">
+                                <p>Apple handles billing and refund requests. Sign in at <a href="https://reportaproblem.apple.com/">Report a Problem</a> with the Apple Account you used to buy the upgrade. If access ends, you can still review, export and delete saved entries.</p>
+                            </div>
+                        </details>
+                    </div>
+                </section>
+
+                <section class="content-section" id="coach" aria-labelledby="coach-title">
+                    <div class="section-heading">
+                        <h2 id="coach-title">Trading Coach &amp; Replay Journal</h2>
+                        <p>Available from version 2.3. Coach looks at completed practice games. Its feedback is for learning and cannot predict future prices.</p>
+                    </div>
+                    <div class="faq-list">
+                        <details class="faq-item" open>
+                            <summary><span>How do I get the free assessment?</span><span class="toggle" aria-hidden="true"></span></summary>
+                            <div class="faq-answer">
+                                <p>Open <strong>Profile → Overview → Trading Coach</strong> and enable replay saving. Finish three career replays with filled trades. Play through the last candle, then answer or skip the ticker quiz each time. Return to Coach to view your assessment.</p>
+                                <p>If you selected <strong>Review three full exits</strong>, use the chosen market and finish a trading day with your position fully closed. A result summary alone cannot count. Keep the three saved replays to revisit your assessment.</p>
+                            </div>
+                        </details>
+                        <details class="faq-item">
+                            <summary><span>How do I try a different decision?</span><span class="toggle" aria-hidden="true"></span></summary>
+                            <div class="faq-answer">
+                                <p>Open a replay with saved trades. Use the basic simulator to try another trade size or exit on the same prices. An exit near the last candle may leave too few days to compare. Your original score stays unchanged.</p>
+                                <p>The advanced tools can compare decisions across recent verified replays. Weekly trends need three eligible replays in each period.</p>
+                            </div>
+                        </details>
+                        <details class="faq-item">
+                            <summary><span>Do I need Apple Intelligence?</span><span class="toggle" aria-hidden="true"></span></summary>
+                            <div class="faq-answer">
+                                <p>No. The assessment and simulator work without it. On supported devices with Apple Intelligence enabled and its model ready, Coach can explain decisions, help build a practice plan and group note excerpts you select. If the model cannot respond, use the built-in review.</p>
+                                <p>Check generated explanations against your own replays. See <a href="privacy.html#journal">how Coach uses your notes</a>.</p>
+                            </div>
+                        </details>
+                        <details class="faq-item">
+                            <summary><span>Can I move or recover my journal?</span><span class="toggle" aria-hidden="true"></span></summary>
+                            <div class="faq-answer">
+                                <p>Saved replays and notes stay in local app storage. Restoring access to the upgrade cannot recover a lost journal. Before resetting, deleting the app or changing devices, use the journal’s CSV export to keep a readable copy. You can leave your notes out.</p>
+                                <p>Exported files remain wherever you save them. Deleting a saved replay removes assessments that depend on it. Resetting replay progress or deleting your account erases the local journal.</p>
+                            </div>
+                        </details>
+                    </div>
+                </section>
+
+                <section class="content-section" id="playing" aria-labelledby="playing-title">
+                    <div class="section-heading">
+                        <h2 id="playing-title">Playing ChartGame</h2>
+                        <p>All game balances are virtual. ChartGame never places a real trade or accepts a deposit.</p>
+                    </div>
+                    <div class="faq-list">
+                        <details class="faq-item" open>
+                            <summary><span>Which mode should I try first?</span><span class="toggle" aria-hidden="true"></span></summary>
+                            <div class="faq-answer">
+                                <p>Start with a historical replay. Reveal the chart one candle at a time, practice buying and selling, then compare your result with buying and holding. In Pattern Quest, mark chart evidence, spot traps and earn medals for your decisions.</p>
+                            </div>
+                        </details>
+                        <details class="faq-item">
+                            <summary><span>How does the Daily Challenge work?</span><span class="toggle" aria-hidden="true"></span></summary>
+                            <div class="faq-answer">
+                                <p>Players on the same challenge version get the same chart for the day. Compare results on that version’s daily leaderboard. A replay reset leaves submitted daily results in place.</p>
+                            </div>
+                        </details>
+                        <details class="faq-item">
+                            <summary><span>Can I play offline?</span><span class="toggle" aria-hidden="true"></span></summary>
+                            <div class="faq-answer">
+                                <p>Included historical replays and Pattern Quest work offline. Rankings, current prices, news, purchase restoration and account deletion need a connection. Some scores and favorites sync when you reconnect.</p>
+                            </div>
+                        </details>
+                        <details class="faq-item">
+                            <summary><span>Why can’t I place a live practice order?</span><span class="toggle" aria-hidden="true"></span></summary>
+                            <div class="faq-answer">
+                                <p>Order entry pauses when the latest market price is missing or stale. Check your connection, retry if offered and wait for an updated price. You can play a historical replay while you wait.</p>
+                            </div>
                         </details>
                     </div>
                 </section>
@@ -358,27 +472,32 @@
                             <div class="source-links"><a href="https://www.coinbase.com/legal/market_data">Coinbase market data terms</a></div>
                         </article>
                         <article class="source">
-                            <p class="source-label">Pattern Quest · planned for version 1.9</p>
+                            <p class="source-label">Pattern Quest</p>
                             <h3>Yahoo Finance via yfinance</h3>
-                            <p>Its stock and ETF examples use a separate historical dataset obtained from Yahoo Finance through yfinance. This dataset is separate from the Coinbase live crypto feed.</p>
+                            <p>Pattern Quest uses historical stock and ETF examples obtained from Yahoo Finance through yfinance. These examples are included in the app.</p>
                             <div class="source-links">
                                 <a href="https://ranaroussi.github.io/yfinance/">yfinance source documentation</a>
                                 <a href="https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html">Yahoo terms</a>
                             </div>
                         </article>
+                        <article class="source">
+                            <p class="source-label">Market news</p>
+                            <h3>Finnhub</h3>
+                            <p>Finnhub supplies headlines. Open a story to read it on the original publisher’s website.</p>
+                        </article>
                     </div>
-                    <p class="data-note">ChartGame uses virtual money for practice. Third-party data remains subject to the applicable provider terms; source credits do not grant a separate license to extract or redistribute it.</p>
+                    <p class="data-note">ChartGame uses virtual money for practice. Third-party data remains subject to the applicable provider terms. Source credits do not grant a separate license to extract or redistribute it.</p>
                 </section>
 
                 <section class="content-section contact-section" id="get-help" aria-labelledby="help-title">
-                    <h2 id="help-title">Something still off?</h2>
-                    <p>Tell us what happened, what you expected, and your app version and device. A screenshot helps.</p>
+                    <h2 id="help-title">Contact ChartGame support</h2>
+                    <p>For a general question or bug, tell us what you tried, what happened, your app version and your device model. For account removal, use the <a href="#account">in-app controls</a>.</p>
                     <a class="button button-secondary" href="https://github.com/XYZsLabs/ChartGame/issues" target="_blank" rel="noopener noreferrer" aria-describedby="contact-public-note">
                         <span>Get help on GitHub</span>
                         <span class="external-arrow" aria-hidden="true">↗</span>
                         <span class="visually-hidden">(opens in a new tab)</span>
                     </a>
-                    <p id="contact-public-note" class="public-note">GitHub issues are public. Don't include personal information, account identifiers, or photos you don't want to share.</p>
+                    <p id="contact-public-note" class="public-note">GitHub issues are public. Never post an Apple Account, password, receipt, recovery code, player ID, journal entry or private screenshot.</p>
                 </section>
             </div>
         </div>
