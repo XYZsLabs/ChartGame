@@ -6,300 +6,137 @@
     <meta name="color-scheme" content="dark">
     <meta name="description" content="Reset a practice balance, delete a guest account, restore Coach &amp; Journal, or get help with chart replays and live prices in ChartGame.">
     <title>Support — ChartGame</title>
-    <style>
-        .support-page {
-            --background: #0b100d;
-            --surface: #121a15;
-            --surface-hover: #19241d;
-            --line: #2b3930;
-            --text: #eff5f0;
-            --muted: #b7c5ba;
-            --soft: #95a69a;
-            --accent: #84e3a5;
-            --accent-hover: #a3edbb;
-            --ink: #0c1b12;
-            margin: 0;
-            background: var(--background);
-            color: var(--text);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-            font-size: 1rem;
-            line-height: 1.65;
-            -webkit-text-size-adjust: 100%;
-            overflow-wrap: anywhere;
-        }
-        .support-page, .support-page * { box-sizing: border-box; }
-        .support-page a { color: var(--accent); text-underline-offset: 0.22em; }
-        .support-page a:hover { color: var(--accent-hover); }
-        .support-page :is(a, summary):focus-visible {
-            outline: 3px solid var(--accent);
-            outline-offset: 5px;
-            border-radius: 4px;
-        }
-        .support-page .shell { width: min(1120px, calc(100% - 96px)); margin-inline: auto; }
-        .support-page .visually-hidden {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            padding: 0;
-            margin: -1px;
-            overflow: hidden;
-            clip-path: inset(50%);
-            white-space: nowrap;
-            border: 0;
-        }
-        .support-page .skip-link {
-            position: absolute;
-            z-index: 5;
-            top: 12px;
-            left: 24px;
-            padding: 12px 18px;
-            background: var(--accent);
-            color: var(--ink);
-            font-weight: 650;
-            transform: translateY(-180%);
-        }
-        .support-page .skip-link:focus { transform: none; }
-        .support-page .site-header { border-bottom: 1px solid var(--line); }
-        .support-page .header-inner {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px 24px;
-            padding-block: 20px;
-        }
-        .support-page .brand {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            min-height: 44px;
-            color: var(--text);
-            font-size: 1.25rem;
-            font-weight: 700;
-            letter-spacing: -0.035em;
-            text-decoration: none;
-        }
-        .support-page .brand img { display: block; border-radius: 10px; flex: 0 0 auto; }
-        .support-page .header-links, .support-page .footer-links { display: flex; flex-wrap: wrap; gap: 8px; }
-        .support-page .header-links a, .support-page .footer-links a {
-            display: inline-flex;
-            align-items: center;
-            min-height: 44px;
-            padding: 8px 12px;
-            color: var(--muted);
-            font-size: 0.9375rem;
-            text-decoration: none;
-        }
-        .support-page .header-links a:hover, .support-page .footer-links a:hover { color: var(--text); }
-        .support-page .hero {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr);
-            gap: 36px;
-            padding-block: 64px 56px;
-            border-bottom: 1px solid var(--line);
-        }
-        .support-page .eyebrow {
-            margin: 0 0 18px;
-            color: var(--accent);
-            font-size: 0.875rem;
-            font-weight: 650;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-        }
-        .support-page h1 {
-            margin: 0;
-            font-size: clamp(2.75rem, 6vw, 5rem);
-            font-weight: 700;
-            line-height: 1.04;
-            letter-spacing: -0.055em;
-        }
-        .support-page .hero-intro {
-            max-width: 43ch;
-            margin: 24px 0 0;
-            color: var(--muted);
-            font-size: 1.125rem;
-            line-height: 1.65;
-        }
-        .support-page .help-intro { width: 100%; align-self: center; max-width: 44ch; }
-        .support-page .help-intro h2 { margin: 0 0 12px; font-size: 1.375rem; letter-spacing: -0.025em; }
-        .support-page .help-intro p { margin: 0 0 20px; color: var(--muted); }
-        .support-page .button {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 20px;
-            min-height: 52px;
-            max-width: 100%;
-            padding: 12px 20px;
-            border: 1px solid transparent;
-            border-radius: 10px;
-            background: var(--accent);
-            color: var(--ink);
-            font-size: 1rem;
-            font-weight: 700;
-            line-height: 1.5;
-            text-decoration: none;
-        }
-        .support-page .button:hover { background: var(--accent-hover); color: var(--ink); }
-        .support-page .button:active { background: #70ca90; }
-        .support-page .external-arrow { font-size: 1.25rem; line-height: 1; flex: 0 0 auto; }
-        .support-page .help-intro .public-note { margin: 14px 0 0; color: var(--soft); font-size: 0.875rem; }
-        .support-page .page-layout { display: grid; gap: 40px; padding-block: 40px 72px; }
-        .support-page .topic-rail { align-self: start; min-width: 0; }
-        .support-page .topic-title {
-            margin: 0 0 12px;
-            color: var(--soft);
-            font-size: 0.875rem;
-            font-weight: 600;
-        }
-        .support-page .topic-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-        .support-page .topic-links a {
-            display: flex;
-            align-items: center;
-            min-height: 44px;
-            padding: 8px 12px;
-            border: 1px solid var(--line);
-            border-radius: 8px;
-            color: var(--muted);
-            font-size: 0.9375rem;
-            text-decoration: none;
-        }
-        .support-page .topic-links a:hover { background: var(--surface); color: var(--text); }
-        .support-page .support-content { min-width: 0; }
-        .support-page .content-section { scroll-margin-top: 32px; }
-        .support-page .content-section + .content-section { margin-top: 56px; }
-        .support-page .section-heading { margin-bottom: 22px; }
-        .support-page .section-heading h2 {
-            margin: 0;
-            font-size: 1.75rem;
-            line-height: 1.25;
-            letter-spacing: -0.035em;
-            font-weight: 650;
-        }
-        .support-page .section-heading p { margin: 10px 0 0; color: var(--muted); max-width: 62ch; }
-        .support-page .faq-list { border-top: 1px solid var(--line); }
-        .support-page .faq-item { border-bottom: 1px solid var(--line); }
-        .support-page .faq-item summary {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 24px;
-            min-height: 76px;
-            padding: 22px 0;
-            color: var(--text);
-            font-size: 1.0625rem;
-            font-weight: 600;
-            line-height: 1.5;
-            list-style: none;
-            cursor: pointer;
-        }
-        .support-page .faq-item summary::-webkit-details-marker { display: none; }
-        .support-page .faq-item summary:hover { color: var(--accent); }
-        .support-page .toggle { position: relative; display: block; width: 20px; height: 20px; flex: 0 0 20px; color: var(--accent); }
-        .support-page .toggle::before, .support-page .toggle::after {
-            position: absolute;
-            display: block;
-            content: "";
-            inset: 9px 2px;
-            height: 2px;
-            background: currentColor;
-            border-radius: 1px;
-        }
-        .support-page .toggle::after { transform: rotate(90deg); }
-        .support-page .faq-item[open] .toggle::after { display: none; }
-        .support-page .faq-answer { max-width: 66ch; padding: 0 36px 24px 0; }
-        .support-page .faq-answer p { margin: 0; color: var(--muted); }
-        .support-page .faq-answer p + p { margin-top: 12px; }
-        .support-page .faq-answer strong { color: var(--text); font-weight: 600; }
-        .support-page .faq-answer a { text-decoration-thickness: 1px; }
-        .support-page .content-section:target h2 { color: var(--accent); }
-        .support-page .help-intro .quick { display: grid; gap: 4px; }
-        .support-page .quick a { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px; border-bottom: 1px solid var(--line); font-weight: 600; text-decoration: none; }
-        .support-page .quick a span { flex: 0 0 auto; }
-        @media (max-height: 520px) { .support-page aside.topic-rail { position: static; } }
-        @media (max-width: 379px) { .support-page nav.topic-links { grid-template-columns: 1fr; } }
-        .support-page .source-list { border-top: 1px solid var(--line); }
-        .support-page .source { padding-block: 26px; border-bottom: 1px solid var(--line); }
-        .support-page .source-label { margin: 0 0 8px; color: var(--accent); font-size: 0.875rem; font-weight: 600; }
-        .support-page .source h3 { margin: 0 0 12px; font-size: 1.1875rem; font-weight: 650; letter-spacing: -0.02em; }
-        .support-page .source p:not(.source-label) { margin: 0; color: var(--muted); max-width: 66ch; }
-        .support-page .source-links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 12px; }
-        .support-page .source-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9375rem; }
-        .support-page .data-note { margin: 20px 0 0; color: var(--soft); font-size: 0.9375rem; max-width: 66ch; }
-        .support-page .contact-section { padding: 28px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
-        .support-page .contact-section h2 { margin: 0; font-size: 1.5rem; line-height: 1.3; letter-spacing: -0.03em; }
-        .support-page .contact-section p { margin: 14px 0 20px; color: var(--muted); max-width: 58ch; }
-        .support-page .button-secondary { background: transparent; color: var(--text); border-color: #657b6c; }
-        .support-page .button-secondary:hover { background: var(--surface-hover); color: var(--text); }
-        .support-page .contact-section .public-note { margin: 16px 0 0; font-size: 0.875rem; color: var(--soft); }
-        .support-page .site-footer { border-top: 1px solid var(--line); }
-        .support-page .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; padding-block: 24px; }
-        .support-page .footer-inner p { margin: 0; color: var(--soft); font-size: 0.875rem; }
-        @media (min-width: 900px) {
-            .support-page .hero { grid-template-columns: minmax(0, 1fr) minmax(288px, 0.7fr); gap: 64px; padding-block: 80px 64px; }
-            .support-page .page-layout { grid-template-columns: 200px minmax(0, 1fr); gap: 64px; padding-top: 56px; }
-            .support-page .topic-rail { position: sticky; top: 32px; }
-            .support-page .topic-links { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-            .support-page .topic-links a { border-color: transparent; padding-inline: 0; }
-            .support-page .topic-links a:hover { background: transparent; color: var(--accent); }
-        }
-        @media (max-width: 600px) {
-            .support-page .shell { width: calc(100% - 48px); }
-            .support-page .header-inner { gap: 12px; padding-block: 14px; }
-            .support-page .brand { gap: 10px; font-size: 1.125rem; }
-            .support-page .brand img { width: 36px; height: 36px; border-radius: 9px; }
-            .support-page .header-links a { padding-inline: 6px; }
-            .support-page .hero { padding-block: 44px 40px; gap: 32px; }
-            .support-page .hero-intro { font-size: 1.0625rem; margin-top: 20px; }
-            .support-page .page-layout { padding-block: 28px 48px; gap: 36px; }
-            .support-page .section-heading h2 { font-size: 1.5rem; }
-            .support-page .faq-answer { padding-right: 0; }
-            .support-page .content-section + .content-section { margin-top: 44px; }
-            .support-page .contact-section { padding: 22px; }
-            .support-page .contact-section .button { width: 100%; gap: 12px; }
-            .support-page .footer-inner { align-items: flex-start; }
-            .support-page .footer-links { margin-left: -12px; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            .support-page *, .support-page *::before, .support-page *::after { scroll-behavior: auto; animation: none; transition: none; }
-        }
-    </style>
+    <link rel="icon" type="image/png" href="appicon.png">
+    <link rel="apple-touch-icon" href="appicon.png">
+    <link rel="stylesheet" href="support.css">
+    <script src="support.js" defer></script>
 </head>
-<body class="support-page">
+<body>
     <a class="skip-link" href="#main">Skip to support</a>
     <header class="site-header">
         <div class="shell header-inner">
             <a class="brand" href="index.html" aria-label="ChartGame home">
-                <img src="appicon.png" alt="" width="40" height="40">
-                <span>ChartGame</span>
+                <img src="appicon.png" alt="" width="44" height="44">ChartGame
             </a>
             <nav class="header-links" aria-label="Main navigation">
                 <a href="index.html">Home</a>
+                <a href="support.html" aria-current="page">Support</a>
                 <a href="privacy.html">Privacy</a>
+                <a class="store-link" href="https://apps.apple.com/us/app/chartgame-trading-simulator/id6761395602">App Store <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
             </nav>
         </div>
     </header>
-
-    <main id="main" class="shell" tabindex="-1">
+    <main id="main" tabindex="-1">
         <section class="hero" aria-labelledby="support-title">
-            <div>
-                <p class="eyebrow">Player support</p>
-                <h1 id="support-title">How can we help?</h1>
-                <p class="hero-intro">Start a new practice run, find your saved trades or get back into Coach &amp; Journal.</p>
+            <div class="shell hero-inner">
+                <img class="mascot" alt="" src="support-media/candle.webp" fetchpriority="high" width="720" height="654">
+                <div class="intro">
+                    <span class="eyebrow">Player support</span>
+                    <h1 id="support-title">How can we help?</h1>
+                    <search hidden>
+                        <div class="search-field">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+                            <input type="search" aria-label="Search ChartGame support" placeholder="Search guides and answers" autocomplete="off" spellcheck="false" aria-controls="hits">
+                            <kbd aria-hidden="true">/</kbd>
+                            <button type="button" aria-label="Clear search" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+                        </div>
+                        <div class="results" hidden>
+                            <p role="status"></p>
+                            <div id="hits"></div>
+                        </div>
+                    </search>
+                    <nav class="quick" aria-label="Quick answers">
+                        <a href="#purchases">Restore purchase</a>
+                        <a href="#account">Reset progress</a>
+                        <a href="#get-help">Contact support</a>
+                    </nav>
+                </div>
             </div>
-            <div class="help-intro">
-                <h2>Quick answers</h2>
-                <nav class="quick" aria-label="Quick answers">
-                    <a href="#account">Reset progress or delete an account <span aria-hidden="true">↓</span></a>
-                    <a href="#purchases">Restore a purchase <span aria-hidden="true">↓</span></a>
-                    <a href="#coach">Get your first assessment <span aria-hidden="true">↓</span></a>
-                    <a href="#get-help">Contact support <span aria-hidden="true">↓</span></a>
-                </nav>
+        </section>
+        <div class="shell">
+        <section class="guides" id="guides" aria-labelledby="guide-title">
+            <div class="guide-heading">
+                <h2 id="guide-title">Visual guides</h2>
+                <span class="version">Version 2.3 preview</span>
+            </div>
+            <div class="guide-grid">
+                <article class="guide">
+                    <a class="guide-link" href="support-media/read-the-chart.mp4" data-captions="support-media/read-the-chart.vtt" aria-label="Read the last candle, video, 11 seconds">
+                        <span class="preview preview-question">
+                            <img src="support-media/question.webp" alt="A green candle closes above the gold line. The next five sessions reveal a sharp drop." width="780" height="1688">
+                            <span class="media-action"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 4.5 19.5 12 7 19.5Z" fill="currentColor"/></svg></span>
+                            <span class="duration">0:11</span>
+                        </span>
+                        <span class="guide-name">Read the last candle</span>
+                    </a>
+                    <template>
+                        <ol>
+                            <li>Tap <strong>Read the chart</strong>. Find the gold line and the last candle on the right.</li>
+                            <li>On a green candle, the top of the body marks the close. On a red candle, look at the bottom. Choose <strong>Above</strong> or <strong>Below</strong>.</li>
+                            <li>Tap <strong>Reveal 5 sessions</strong> to see what happened next. In this example, the price closed above the line and then fell.</li>
+                        </ol>
+                    </template>
+                </article>
+
+                <article class="guide">
+                    <a class="guide-link" href="support-media/practice-trade.mp4" data-captions="support-media/practice-trade.vtt" aria-label="Make a practice trade, video, 7 seconds">
+                        <span class="preview preview-replay">
+                            <img src="support-media/replay.webp" alt="The Replay screen shows a virtual $10,000 portfolio, the chart and the Long, Short and Next day controls." width="804" height="1748">
+                            <span class="media-action"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 4.5 19.5 12 7 19.5Z" fill="currentColor"/></svg></span>
+                            <span class="duration">0:07</span>
+                        </span>
+                        <span class="guide-name">Make a practice trade</span>
+                    </a>
+                    <template>
+                        <ol>
+                            <li>Open <strong>Trade → Replay</strong>. The first guided replay starts with $10,000 in virtual funds and 18 sessions to play.</li>
+                            <li>In Simple mode, choose <strong>Long</strong> to practice buying. Tap <strong>Next day</strong> to advance. Hold it to move faster when no orders are pending.</li>
+                            <li>Tap <strong>Sell</strong> to close the position. Finish the replay to compare your result with buying and holding.</li>
+                        </ol>
+                    </template>
+                </article>
+
+                <article class="guide">
+                    <a class="guide-link" href="support-media/coach.webp" aria-label="Get your first assessment, screenshot">
+                        <span class="preview preview-coach">
+                            <img src="support-media/coach.webp" alt="Trading Coach compares three saved replays and shows how waiting three days changed the results." width="804" height="1748">
+                            <span class="media-action"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg></span>
+
+                        </span>
+                        <span class="guide-name">Get your first assessment</span>
+                    </a>
+                    <template>
+                        <ol>
+                            <li>Go to <strong>Home → Trading Coach → My Fingerprint</strong>. Select <strong>Set up replay saving → Start saving</strong>.</li>
+                            <li>Complete three career replays with filled trades. Play to the last candle, then answer or skip the ticker quiz each time.</li>
+                            <li>Go back to <strong>My Fingerprint</strong> to review your free assessment. This example compares the original exits with waiting three more days.</li>
+                        </ol>
+                    </template>
+                </article>
+
+                <article class="guide">
+                    <a class="guide-link" href="support-media/offer.webp" aria-label="Restore a purchase, screenshot">
+                        <span class="preview preview-offer">
+                            <img src="support-media/offer.webp" alt="The Coach and Journal offer shows Restore Purchases below Continue free. The example price is in US dollars." width="804" height="1748">
+                            <span class="media-action"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg></span>
+
+                        </span>
+                        <span class="guide-name">Restore a purchase</span>
+                    </a>
+                    <template>
+                        <ol>
+                            <li>Connect to the internet and use the Apple Account that purchased Coach &amp; Journal.</li>
+                            <li>Select <strong>Restore Purchases</strong> below <strong>Continue free</strong>. You can also find it in <strong>Profile → Overview → Replay Journal → Journal settings</strong>.</li>
+                            <li>Wait for <strong>Purchase restored</strong>. There is no charge. Restoring unlocks the tools. Saved entries stay on the original device.</li>
+                        </ol>
+                        <p class="example-price">This example shows the US price. Apple displays the price for your region.</p>
+                    </template>
+                </article>
             </div>
         </section>
         <div class="page-layout">
             <aside class="topic-rail" aria-label="Support topics">
-                <p class="topic-title">Jump to a topic</p>
+                <p class="topic-title">Help topics</p>
                 <nav class="topic-links" aria-label="On this page">
                     <a href="#account">Account &amp; privacy</a>
                     <a href="#purchases">Purchases</a>
@@ -316,7 +153,7 @@
                         <p>To start over with a fresh balance, reset just the mode you play. You can keep your guest account.</p>
                     </div>
                     <div class="faq-list">
-                        <details class="faq-item" open>
+                        <details class="faq-item" id="reset-progress" open>
                             <summary><span>How do I reset my practice balance?</span><span class="toggle" aria-hidden="true"></span></summary>
                             <div class="faq-answer">
                                 <p>Open <strong>Profile → Settings → Reset or delete data</strong>. On older versions, look for the reset buttons directly in Profile.</p>
@@ -324,27 +161,27 @@
                                 <p><strong>Reset Live Paper Account</strong> clears live practice balances, positions, pending orders, trades and the performance chart. Your replay career stays intact.</p>
                             </div>
                         </details>
-                        <details class="faq-item">
+                        <details class="faq-item" id="delete-account">
                             <summary><span>How do I permanently delete my account?</span><span class="toggle" aria-hidden="true"></span></summary>
                             <div class="faq-answer">
                                 <p>Connect to the internet. Open <strong>Profile → Settings → Reset or delete data → Delete Account and Data</strong>. Earlier versions may show Delete Account on the Profile screen. Read the warning and confirm only if you want to erase the account, progress and local journal.</p>
                                 <p>Keep the app open until deletion finishes. Choose <strong>Create a New Account</strong> to play again. Uninstalling alone leaves the server account in place. See <a href="privacy.html#retention-deletion">what deletion removes</a>.</p>
                             </div>
                         </details>
-                        <details class="faq-item">
+                        <details class="faq-item" id="deletion-help">
                             <summary><span>Deletion stopped. How can I finish it?</span><span class="toggle" aria-hidden="true"></span></summary>
                             <div class="faq-answer">
                                 <p>Reconnect, unlock the device and reopen ChartGame. Tap <strong>Check now</strong> or <strong>Retry Deletion</strong> if shown. The app waits for server confirmation before clearing local data. Keep the app installed while it retries.</p>
                                 <p>If you still see an error, <a href="#get-help">ask for help</a> with the wording of the error. Keep your recovery receipt and account ID private.</p>
                             </div>
                         </details>
-                        <details class="faq-item">
+                        <details class="faq-item" id="guest-account">
                             <summary><span>Do I need to register?</span><span class="toggle" aria-hidden="true"></span></summary>
                             <div class="faq-answer">
                                 <p>ChartGame creates a guest account for online play. No email or phone number is required. Use a nickname you are comfortable sharing. Your chosen photo stays on this device. Your built-in avatar, rankings and results can be public.</p>
                             </div>
                         </details>
-                        <details class="faq-item">
+                        <details class="faq-item" id="report-player">
                             <summary><span>How do I report or block someone?</span><span class="toggle" aria-hidden="true"></span></summary>
                             <div class="faq-answer">
                                 <p>Open the player’s profile or, where available, tap the menu beside a name on the Daily leaderboard. Choose <strong>Report Profile</strong> to report and block the player, or <strong>Block Profile</strong> to hide them without sending a report. Report sends the reason you select and the two player IDs to a private moderation queue. Block hides the profile on this device. Manage your list in <strong>Profile → Settings → Blocked profiles</strong>. For more information, see the <a href="privacy.html">Privacy Policy</a>.</p>
@@ -356,13 +193,13 @@
                 <section class="content-section" id="purchases" aria-labelledby="purchases-title">
                     <div class="section-heading">
                         <h2 id="purchases-title">Purchases &amp; restoration</h2>
-                        <p>Coach &amp; Journal is an optional one-time purchase in version 2.3 and later. There is no subscription.</p>
+                        <p>In the version 2.3 preview, Coach &amp; Journal is an optional one-time purchase. You can always choose <strong>Continue free</strong>. There is no subscription.</p>
                     </div>
                     <div class="faq-list">
-                        <details class="faq-item" open>
+                        <details class="faq-item" id="restore" open>
                             <summary><span>How do I restore my purchase?</span><span class="toggle" aria-hidden="true"></span></summary>
                             <div class="faq-answer">
-                                <p>Use the Apple Account that bought the upgrade. Connect to the internet and open <strong>Profile → Overview → Replay Journal → Journal settings → Restore Purchases</strong>. You can also tap <strong>Restore Purchases</strong> on the upgrade screen.</p>
+                                <p>Use the Apple Account that bought the upgrade. Connect to the internet and open <strong>Profile → Overview → Replay Journal → Journal settings → Restore Purchases</strong>. On the <a href="support-media/offer.webp" data-screenshot="offer">version 2.3 upgrade screen</a>, look below <strong>Continue free</strong> for <strong>Restore Purchases</strong>.</p>
                                 <p>Apple may ask you to sign in. Wait for <strong>Purchase restored</strong>. Restoring is free. You get access to the tools on this device. Your journal stays on the device where you saved it.</p>
                             </div>
                         </details>
@@ -373,21 +210,21 @@
                                 <p>To revisit the introduction, open <strong>Profile → Settings → Replay introduction</strong>. If you see the offer, tap <strong>Continue free</strong> to return to Settings and keep your progress.</p>
                             </div>
                         </details>
-                        <details class="faq-item">
+                        <details class="faq-item" id="locked">
                             <summary><span>Why does the upgrade still look locked?</span><span class="toggle" aria-hidden="true"></span></summary>
                             <div class="faq-answer">
                                 <p>Check the Apple Account used for App Store purchases and your connection. Try Restore Purchases again. If approval is pending, wait for Apple to complete it. Avoid another purchase while you check. If the request was declined, quit ChartGame completely and relaunch it before trying again.</p>
                                 <p>If Apple shows a completed purchase and access is still locked, use <a href="https://support.apple.com/billing">Apple’s billing support</a> or <a href="#get-help">contact us</a> without sharing a receipt publicly.</p>
                             </div>
                         </details>
-                        <details class="faq-item">
+                        <details class="faq-item" id="free-tools">
                             <summary><span>What is free, and what does the purchase add?</span><span class="toggle" aria-hidden="true"></span></summary>
                             <div class="faq-answer">
                                 <p>Your first three eligible replay saves, first assessment and unlimited basic simulations are free. The one-time upgrade adds more saves, updated assessments, your trading fingerprint, advanced simulations, weekly reports and guided practice. Apple displays the price in your region before you confirm.</p>
-                                <p>Explore the features without buying. Open <strong>Profile → Overview → Upgrade Coach &amp; Journal → Try all four tools with sample data</strong>.</p>
+                                <p>Preview the tools before buying. Open <strong>Home → Upgrade Coach &amp; Journal → Try all four tools with sample data</strong>.</p>
                             </div>
                         </details>
-                        <details class="faq-item">
+                        <details class="faq-item" id="refunds">
                             <summary><span>How do I request a refund?</span><span class="toggle" aria-hidden="true"></span></summary>
                             <div class="faq-answer">
                                 <p>Apple handles billing and refund requests. Sign in at <a href="https://reportaproblem.apple.com/">Report a Problem</a> with the Apple Account you used to buy the upgrade. If access ends, you can still review, export and delete saved entries.</p>
@@ -399,31 +236,32 @@
                 <section class="content-section" id="coach" aria-labelledby="coach-title">
                     <div class="section-heading">
                         <h2 id="coach-title">Trading Coach &amp; Replay Journal</h2>
-                        <p>Available from version 2.3. Coach looks at completed practice games. Its feedback is for learning and cannot predict future prices.</p>
+                        <p>Version 2.3 preview. Coach looks at completed practice games. Its feedback is for learning and cannot predict future prices.</p>
                     </div>
                     <div class="faq-list">
-                        <details class="faq-item" open>
+                        <details class="faq-item" id="assessment" open>
                             <summary><span>How do I get the free assessment?</span><span class="toggle" aria-hidden="true"></span></summary>
                             <div class="faq-answer">
-                                <p>Open <strong>Profile → Overview → Trading Coach</strong> and enable replay saving. Finish three career replays with filled trades. Play through the last candle, then answer or skip the ticker quiz each time. Return to Coach to view your assessment.</p>
+                                <p>Open <strong>Home → Trading Coach → My Fingerprint → Set up replay saving → Start saving</strong>. You can also reach Trading Coach from <strong>Profile → Overview</strong>.</p>
+                                <p>Finish three career replays with filled trades. Play through the last candle, then answer or skip the ticker quiz each time. Return to Coach to view your assessment. <a href="support-media/coach.webp" data-screenshot="coach">See an example in version 2.3</a>.</p>
                                 <p>If you selected <strong>Review three full exits</strong>, use the chosen market and finish a trading day with your position fully closed. A result summary alone cannot count. Keep the three saved replays to revisit your assessment.</p>
                             </div>
                         </details>
-                        <details class="faq-item">
+                        <details class="faq-item" id="simulate">
                             <summary><span>How do I try a different decision?</span><span class="toggle" aria-hidden="true"></span></summary>
                             <div class="faq-answer">
                                 <p>Open a replay with saved trades. Use the basic simulator to try another trade size or exit on the same prices. An exit near the last candle may leave too few days to compare. Your original score stays unchanged.</p>
                                 <p>The advanced tools can compare decisions across recent verified replays. Weekly trends need three eligible replays in each period.</p>
                             </div>
                         </details>
-                        <details class="faq-item">
+                        <details class="faq-item" id="intelligence">
                             <summary><span>Do I need Apple Intelligence?</span><span class="toggle" aria-hidden="true"></span></summary>
                             <div class="faq-answer">
                                 <p>No. The assessment and simulator work without it. On supported devices with Apple Intelligence enabled and its model ready, Coach can explain decisions, help build a practice plan and group note excerpts you select. If the model cannot respond, use the built-in review.</p>
                                 <p>Check generated explanations against your own replays. See <a href="privacy.html#journal">how Coach uses your notes</a>.</p>
                             </div>
                         </details>
-                        <details class="faq-item">
+                        <details class="faq-item" id="saved-journal">
                             <summary><span>Can I move or recover my journal?</span><span class="toggle" aria-hidden="true"></span></summary>
                             <div class="faq-answer">
                                 <p>Saved replays and notes stay in local app storage. Restoring access to the upgrade cannot recover a lost journal. Before resetting, deleting the app or changing devices, use the journal’s CSV export to keep a readable copy. You can leave your notes out.</p>
@@ -439,35 +277,42 @@
                         <p>All game balances are virtual. ChartGame never places a real trade or accepts a deposit.</p>
                     </div>
                     <div class="faq-list">
-                        <details class="faq-item" open>
+                        <details class="faq-item" id="first-replay" open>
                             <summary><span>Which mode should I try first?</span><span class="toggle" aria-hidden="true"></span></summary>
                             <div class="faq-answer">
-                                <p>Start with a historical replay. Reveal the chart one candle at a time, practice buying and selling, then compare your result with buying and holding. In Pattern Quest, mark chart evidence, spot traps and earn medals for your decisions.</p>
+                                <p>Start with a historical replay. Reveal the chart one candle at a time, practice buying and selling, then compare your result with buying and holding. In Pattern Quest, mark chart evidence, spot traps and earn medals for your decisions. <a href="support-media/replay.webp" data-screenshot="replay">See the version 2.3 replay controls</a>.</p>
                             </div>
                         </details>
-                        <details class="faq-item">
+                        <details class="faq-item" id="intro">
+                            <summary><span>How do I replay the introduction?</span><span class="toggle" aria-hidden="true"></span></summary>
+                            <div class="faq-answer">
+                                <p>In the version 2.3 preview, open <strong>Profile → Settings → Replay introduction</strong>. Choose <strong>Read the chart</strong>, compare the last candle with the gold line and reveal five sessions. This is separate from the 18-session guided replay.</p>
+                                <p>Choose <strong>Continue free</strong> if you see the offer. You’ll return to Settings without losing your progress. If you already own Coach &amp; Journal, the offer is skipped once your purchase is verified.</p>
+                            </div>
+                        </details>
+                        <details class="faq-item" id="daily">
                             <summary><span>How is ChartGame Daily different from the Daily Challenge?</span><span class="toggle" aria-hidden="true"></span></summary>
                             <div class="faq-answer">
-                                <p>Starting in version 2.3, open <strong>ChartGame Daily</strong> on Home to practice with historical cases. Pick an answer and rate your confidence to see the explanation. <strong>Review</strong> summarizes your last seven days and lists all saved first attempts under <strong>All answers</strong>. Your answers stay on this device and do not affect your career balance or leaderboard rank.</p>
+                                <p>In the version 2.3 preview, open <strong>ChartGame Daily</strong> on Home to practice with historical cases. Pick an answer and rate your confidence to see the explanation. <strong>Review</strong> summarizes your last seven days and lists all saved first attempts under <strong>All answers</strong>. Your answers stay on this device and do not affect your career balance or leaderboard rank.</p>
                                 <p>The <strong>Daily Challenge</strong> is a separate game with a shared chart and a public leaderboard.</p>
                             </div>
                         </details>
-                        <details class="faq-item">
+                        <details class="faq-item" id="daily-challenge">
                             <summary><span>How does the Daily Challenge work?</span><span class="toggle" aria-hidden="true"></span></summary>
                             <div class="faq-answer">
                                 <p>Players on the same challenge version get the same chart for the day. The chart changes at midnight UTC. On versions with <strong>Resume Challenge</strong>, returning on the same device before the change continues your unfinished attempt. Compare results on that version’s daily leaderboard. A replay reset leaves submitted daily results in place.</p>
                             </div>
                         </details>
-                        <details class="faq-item">
+                        <details class="faq-item" id="offline">
                             <summary><span>Can I play offline?</span><span class="toggle" aria-hidden="true"></span></summary>
                             <div class="faq-answer">
                                 <p>Included historical replays, ChartGame Daily practice cases, Quick Games and Pattern Quest work offline. Rankings, current prices, news, purchase restoration and account deletion need a connection. Some scores and favorites sync when you reconnect.</p>
                             </div>
                         </details>
-                        <details class="faq-item">
+                        <details class="faq-item" id="live-orders">
                             <summary><span>Why can’t I place a live practice order?</span><span class="toggle" aria-hidden="true"></span></summary>
                             <div class="faq-answer">
-                                <p>Live practice runs only while the app is active. A stop or limit crossed while you’re away can be missed. After reconnecting, orders use new prices. Trading can pause until all open positions have fresh prices. Check your connection, retry if offered and wait for an updated price. You can play a historical replay while you wait.</p>
+                                <p>Live practice runs only while the app is active. <a href="support-media/live.webp" data-screenshot="live">See the version 2.3 Live screen</a>. A stop or limit crossed while you’re away can be missed. After reconnecting, orders use new prices. Trading can pause until all open positions have fresh prices. Check your connection, retry if offered and wait for an updated price. You can play a historical replay while you wait.</p>
                             </div>
                         </details>
                     </div>
@@ -476,7 +321,7 @@
                 <section class="content-section" id="market-data" aria-labelledby="market-data-title">
                     <div class="section-heading">
                         <h2 id="market-data-title">Where the market data comes from</h2>
-                        <p>Different modes use different sources.</p>
+                        <p>Check the source for each type of chart or headline.</p>
                     </div>
                     <div class="source-list">
                         <article class="source">
@@ -515,7 +360,27 @@
                 </section>
             </div>
         </div>
+        </div>
     </main>
+    <template id="live-guide">
+        <ol>
+            <li>Open <strong>Trade → Live</strong> and choose a market. The example shows BTC/USD with five-minute candles.</li>
+            <li>Check your connection and wait for a fresh price. Open <strong>Trade Controls</strong> to practice with virtual funds.</li>
+            <li>Keep ChartGame active. A stop or limit can be missed while you’re away.</li>
+        </ol>
+    </template>
+    <dialog aria-labelledby="media-title" aria-describedby="media-type">
+        <button class="close" type="button" aria-label="Close guide" autofocus><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+        <div class="viewer">
+            <div class="display"></div>
+            <div class="instructions">
+                <p id="media-type" class="eyebrow"></p>
+                <h2 id="media-title"></h2>
+                <div class="steps"></div>
+                <a class="full-size" target="_blank" rel="noopener">Open screenshot in new tab <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+            </div>
+        </div>
+    </dialog>
 
     <footer class="site-footer">
         <div class="shell footer-inner">
