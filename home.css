@@ -1,0 +1,108 @@
+/* The candle is a silent crop of the simulator's welcome animation. */
+.landing {
+    display: grid; grid-template-columns: 56% 44%; grid-template-rows: auto auto;
+    position: relative; isolation: isolate; padding-block: clamp(48px, 5vw, 75px);
+}
+.pitch { align-self: end }
+.pitch h1 { max-width: none; margin: 15px 0 18px; font-size: clamp(2.45rem, 5.38vw, 4.35rem); line-height: 1.07 }
+.pitch h1 span { color: var(--mint) }
+.stage { grid-area: 1/2/3/3; position: relative; z-index: -1; align-self: stretch }
+.stage .mascot {
+    width: 111%; height: 126%; max-width: none; top: 50%; left: 50%;
+    transform: translate(-50%,-50%); object-fit: contain;
+}
+.motion {
+    position: absolute; right: 2%; bottom: -4%; width: 44px; height: 44px;
+    display: grid; place-items: center; color: #c5d4da; border: 1px solid #40505a;
+    border-radius: 50%; background: #0c161cde;
+}
+.motion:hover { color: var(--mint); border-color: currentColor }
+.motion .pause, .motion.playing .play { display: none }
+.motion.playing .pause { display: block }
+.invitation { max-width: 49ch; color: var(--muted); font-size: clamp(1.04rem,1.5vw,1.18rem); line-height: 1.55 }
+.invitation > p:first-child { text-wrap: balance }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px; font-size: 1rem }
+.invitation .actions { margin-top: 28px }
+.actions a { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; min-height: 44px; text-decoration: none }
+.actions .download { margin: 0; min-height: 54px; padding-inline: 21px; gap: 15px; font-weight: 700; justify-content: center }
+.actions .try-link { color: var(--fg) }
+.try-link:hover, .again:hover { color: var(--mint) }
+.availability, .lesson-note { font-size: .9rem; margin-top: 12px; color: #a1b3bd }
+.preview-live img { top: -137%; transform-origin: 50% 53% }
+.preview-live { background: #0c171b }
+.upgrade { color: var(--muted); font-size: .95rem; margin-top: 23px }
+.steps p + p { margin-top: 14px }
+
+.lesson, .closing {
+    padding-block: clamp(42px, 5vw, 68px); border-top: 1px solid var(--line);
+}
+.lesson {
+    display: grid; grid-template-columns: 46% 45%; justify-content: space-between;
+}
+.lesson-heading { align-self: end }
+.lesson h2, .closing h2 { font-size: clamp(1.8rem, 3.7vw, 2.85rem); line-height: 1.13; letter-spacing: -.04em }
+.lesson h2 { margin: 14px 0 18px; max-width: 17ch; text-wrap: balance }
+.plot { grid-area: 1/2/3/3; align-self: center; aspect-ratio: 780/608; overflow: hidden; position: relative }
+.plot img { width: 100%; height: auto }
+.plot .before { position: absolute; left: 0; top: -62.5% }
+.answer { color: var(--muted); font-size: 1.09rem; max-width: 44ch }
+.answer strong { color: #f9cc72; font-weight: 630 }
+.answer .feedback strong { color: var(--mint) }
+.choice-buttons { margin-top: 24px; display: flex; gap: 13px; max-width: 355px }
+.choice-buttons button, .again {
+    color: var(--fg); border: 1px solid #45655b; border-radius: 9px;
+    min-height: 52px; background: #112821; font-weight: 650; flex: 1;
+}
+.again { margin-top: 24px; padding: 0 24px }
+.choice-buttons button:hover, .again:hover { background: #1d4337; border-color: var(--mint) }
+.feedback p:focus { outline-offset: 5px }
+.lesson-note { margin-top: 17px; font-size: .85rem }
+.closing { display: flex; align-items: center; justify-content: space-between; gap: 30px }
+.closing p { margin-top: 14px; max-width: 54ch; color: var(--muted); font-size: 1.06rem }
+.closing .actions { flex-direction: column; flex-shrink: 0; gap: 5px }
+
+@media (max-width: 920px) {
+    .landing { grid-template-columns: 59% 41% }
+    .stage .mascot { width: 116%; height: 100% }
+    .motion { bottom: 5% }
+    .invitation { font-size: 1rem }
+    .actions { gap: 10px 15px; font-size: .93rem }
+    .actions .download { gap: 10px; padding: 11px 15px; min-height: 49px }
+    .lesson { grid-template-columns: 47% 49% }
+    .answer { font-size: 1rem }
+}
+@media (max-width: 720px) {
+    .landing { grid-template-columns: 1fr; padding: 10px 0 33px; text-align: center }
+    .stage { grid-area: 1/1; width: min(76vw,310px); height: clamp(165px,53vw,230px); margin: 0 auto }
+    .stage .mascot { width: 100%; height: 100%; top: 50%; left: 50% }
+    .motion { bottom: 4px; right: 0 }
+    .pitch .eyebrow { display: none }
+    .pitch h1 { font-size: clamp(2rem, 9.7vw, 3.25rem); margin: 6px 0 15px }
+    .invitation { margin: auto; max-width: 42ch; text-wrap: pretty }
+    .invitation .actions { margin-top: 22px; justify-content: center }
+    .availability { font-size: .84rem; margin-top: 8px }
+    .preview-live img { top: -124% }
+    .upgrade { line-height: 1.55; font-size: .9rem }
+    .lesson { grid-template-columns: 1fr; padding-block: 32px }
+    .plot { grid-area: 2/1; width: min(100%, 410px); margin: 3px auto 16px }
+    .lesson h2 { max-width: 22ch; margin-top: 10px }
+    .answer { max-width: 54ch }
+    .choice-buttons { margin-top: 18px }
+    .closing { align-items: start; flex-direction: column; gap: 22px; padding: 32px 0 }
+    .closing p { font-size: 1rem }
+    .closing .actions { align-items: center; flex-direction: row; gap: 7px 20px }
+}
+@media (max-width: 448px) {
+    .actions .download { padding-inline: 12px; gap: 8px }
+    .invitation .download svg { display: none }
+    .actions { gap: 4px 12px }
+    .invitation .actions { font-size: .9rem }
+    .try-link svg { width: 15px }
+    .closing .actions { width: 100%; flex-direction: column }
+}
+@media (max-width: 374px) {
+    .actions .download { width: 100% }
+    .invitation { display: flex; flex-direction: column }
+    .invitation .actions { flex-direction: column; order: 1; margin-top: 15px }
+    .availability { margin-top: 10px }
+}

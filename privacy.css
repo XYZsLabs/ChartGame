@@ -1,0 +1,19 @@
+.policy-hero { padding: clamp(38px,5vw,66px) 0 clamp(32px,4vw,48px) }
+.policy-hero h1 { max-width: none; margin: 11px 0 16px }
+.summary { font-size: clamp(1.05rem,1.7vw,1.23rem); max-width: 59ch; color: #c9d9df }
+.last-updated { margin-top: 18px; font-size: .92rem; color: var(--muted) }
+.topic-title { display: block }
+.policy-content { color: var(--muted); max-width: 74ch; line-height: 1.7 }
+.policy-content h2 { margin-bottom: 18px; color: var(--fg); text-wrap: balance }
+.policy-content p + p, .policy-content li + li { margin-top: 15px }
+.policy-content ul { margin-block: 18px; padding-left: 1.25rem }
+.policy-content li { padding-left: 5px }
+.policy-content li::marker { color: var(--mint) }
+.policy-content section + section { border-top: 1px solid var(--line); padding-top: clamp(30px, 3.3vw, 44px) }
+.policy-content section { margin-bottom: clamp(30px, 3.3vw, 44px) }
+@media (max-width: 720px) {
+    .policy-hero { padding-block: 32px 26px }
+    .last-updated { font-size: .85rem }
+    .topic-links { gap: 2px 14px }
+    .topic-links a { padding-block: 10px }
+}

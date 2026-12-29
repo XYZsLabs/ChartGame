@@ -1,64 +1,3 @@
-// Keep the guide links, help topics and native disclosures usable without JavaScript.
-const find = selector => document.querySelector(selector);
-const guides = Array.from(document.querySelectorAll('.guide-link'));
-const modal = find('dialog');
-const display = find('.display');
-
-function openGuide(link, still = false) {
-    const live = link.dataset.screenshot === 'live';
-    const isVideo = !still && link.hasAttribute('data-captions');
-    const preview = live
-        ? {src:link.href, alt:'Live practice for BTC/USD with a five-minute chart and the Trade Controls panel.'}
-        : link.querySelector('img');
-    const title = live ? 'Practice with live prices' : link.querySelector('.guide-name').textContent;
-    const steps = live ? find('#live-guide') : link.closest('.guide').querySelector('template');
-    const media = document.createElement(isVideo ? 'video' : 'img');
-    if (isVideo) {
-        media.controls = true;
-        media.playsInline = true;
-        media.poster = preview.src;
-        media.setAttribute('aria-label', title);
-        const captions = document.createElement('track');
-        captions.kind = 'captions';
-        captions.srclang = 'en';
-        captions.label = 'English';
-        captions.src = link.dataset.captions;
-        media.append(captions);
-        media.src = link.href;
-    } else {
-        media.alt = preview.alt;
-        media.src = preview.src;
-    }
-    display.replaceChildren(media);
-    find('#media-title').textContent = title;
-    find('#media-type').textContent = '2.3 preview · ' + (isVideo ? 'Video' : 'Screenshot');
-    find('.steps').replaceChildren(steps.content.cloneNode(true));
-    find('.full-size').href = preview.src;
-    modal.showModal();
-    modal.scrollTop = 0;
-    if (isVideo) media.play().catch(() => { /* Native controls remain available. */ });
-}
-
-if (typeof modal.showModal === 'function') {
-    document.addEventListener('click', event => {
-        const link = event.target.closest('a.guide-link, a[data-screenshot]');
-        if (!link || event.ctrlKey || event.shiftKey || event.altKey || event.metaKey || event.button !== 0) return;
-        const guide = link.dataset.screenshot && link.dataset.screenshot !== 'live'
-            ? guides.find(a => a.querySelector('img').src === link.href) : link;
-        if (!guide) return;
-        event.preventDefault();
-        openGuide(guide, link.hasAttribute('data-screenshot'));
-    });
-    find('.close').addEventListener('click', () => modal.close());
-    modal.addEventListener('click', event => {
-        if (event.target === modal) modal.close();
-    });
-    modal.addEventListener('close', () => {
-        display.querySelector('video')?.pause();
-        display.replaceChildren();
-    });
-}
-
 // Support direct links from the app, privacy page and answers search.
 function revealAnswer() {
     const target = document.getElementById(location.hash.slice(1));
@@ -69,27 +8,6 @@ function revealAnswer() {
 }
 window.addEventListener('hashchange', revealAnswer);
 revealAnswer();
-
-const rail = [...document.querySelectorAll('.topic-links a')];
-const topics = rail.map(a => find(a.hash));
-let scheduled = false;
-function highlightTopic() {
-    if (scheduled) return;
-    scheduled = true;
-    requestAnimationFrame(() => {
-        scheduled = false;
-        const bottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-        let active = 0;
-        topics.forEach((section, i) => {
-            if (bottom || section.getBoundingClientRect().top <= 110) active = i;
-        });
-        rail.forEach((a,i) => i === active ? a.setAttribute('aria-current','location') : a.removeAttribute('aria-current'));
-    });
-}
-window.addEventListener('scroll', highlightTopic, {passive:true});
-window.addEventListener('resize', highlightTopic);
-document.addEventListener('toggle', highlightTopic, true);
-highlightTopic();
 
 const search = find('search');
 const field = search.querySelector('input');
